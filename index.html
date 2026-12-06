@@ -6,9 +6,20 @@
     <title>Wavefront</title>
     <meta name="description" content="Real-time 2D Schrödinger equation simulation in WebGPU." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#000000" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
+    <header class="masthead">
+      <div class="brand">
+        <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
+        <span class="slash">/</span>
+        <h1>Wavefront</h1>
+        <span class="meta">quantum · 2025</span>
+      </div>
+      <a class="source" href="https://github.com/ylfeid/wavefront">source ↗</a>
+    </header>
+
     <div class="app">
       <main class="stage" id="stage">
         <div class="viewport" id="viewport">
@@ -32,18 +43,18 @@
         <section>
           <h2>Tool</h2>
           <div class="segmented" id="tools">
-            <button data-tool="fire" title="Drag to fire a particle (1)">Fire</button>
-            <button data-tool="wall" title="Paint walls (2)">Wall</button>
-            <button data-tool="erase" title="Erase walls (3)">Erase</button>
+            <button data-tool="fire" title="Drag to fire a particle (1)">fire</button>
+            <button data-tool="wall" title="Paint walls (2)">wall</button>
+            <button data-tool="erase" title="Erase walls (3)">erase</button>
           </div>
           <p class="hint" id="tool-hint"></p>
         </section>
 
         <section class="actions">
-          <button id="btn-play" title="Space">Pause</button>
-          <button id="btn-reset" title="R">Reset</button>
-          <button id="btn-measure" title="M">Measure</button>
-          <button id="btn-clear" title="C">Clear walls</button>
+          <button id="btn-play" title="Space">pause</button>
+          <button id="btn-reset" title="R">reset</button>
+          <button id="btn-measure" title="M">measure</button>
+          <button id="btn-clear" title="C">clear walls</button>
         </section>
 
         <section>
@@ -67,8 +78,8 @@
           <div class="row">
             <span>Color</span>
             <div class="segmented small" id="color-mode">
-              <button data-mode="phase" title="Hue shows the phase of ψ (P)">Phase</button>
-              <button data-mode="probability" title="Heat map of |ψ|² (P)">Probability</button>
+              <button data-mode="phase" title="Hue shows the phase of ψ (P)">phase</button>
+              <button data-mode="probability" title="Heat map of |ψ|² (P)">probability</button>
             </div>
           </div>
           <label class="row toggle">

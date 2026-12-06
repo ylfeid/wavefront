@@ -174,7 +174,7 @@ class App {
 
   private setPaused(paused: boolean) {
     this.paused = paused;
-    $('btn-play').textContent = paused ? 'Play' : 'Pause';
+    $('btn-play').textContent = paused ? 'play' : 'pause';
     $('stat-paused').hidden = !paused;
   }
 

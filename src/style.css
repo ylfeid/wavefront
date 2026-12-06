@@ -1,14 +1,23 @@
+/* Wavefront in the ylfeid.xyz design language: black, system type, mono for
+   numbers and metadata, 1px rules, text controls that light up on hover.
+   The simulation fills the page; the controls sit in a column on the right. */
+
 :root {
-  --bg: #111;
-  --panel: #161616;
-  --line: #333;
-  --text: #ddd;
-  --muted: #999;
+  --bg: #000;
+  --fg: #f2f2f2;
+  --dim: #8c8c8c;
+  --mute: #9a9a9a;
+  --faint: #5c5c5c;
+  --line: #1f1f1f;
+  --track: #2e2e2e;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: dark;
-  accent-color: #aaa;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: 13px;
-  color: var(--text);
+  accent-color: var(--fg);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--fg);
   background: var(--bg);
 }
 
@@ -19,14 +28,95 @@
 html,
 body {
   margin: 0;
-  height: 100%;
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 
-.app {
+body {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   height: 100dvh;
+  padding: 0 24px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 1px solid var(--fg);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 32px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.brand .home {
+  font-size: 20px;
+  color: var(--dim);
+  letter-spacing: -0.01em;
+  transition: color 0.2s;
+}
+
+.brand .home:hover {
+  color: var(--fg);
+}
+
+.brand .slash {
+  font-size: 20px;
+  color: var(--faint);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.brand .meta {
+  margin-left: 8px;
+  font: 12px var(--mono);
+  color: var(--mute);
+}
+
+.source {
+  font: 12px var(--mono);
+  color: var(--fg);
+}
+
+.source:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------- stage */
+
+.app {
+  flex: 1;
+  min-height: 0;
+  display: flex;
 }
 
 .stage {
@@ -34,12 +124,11 @@ body {
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: 20px;
+  padding: 24px 24px 24px 0;
 }
 
 .viewport {
   position: relative;
-  border: 1px solid var(--line);
 }
 
 .viewport canvas {
@@ -57,77 +146,89 @@ body {
 
 .hud {
   position: absolute;
-  left: 8px;
-  bottom: 6px;
+  left: 10px;
+  bottom: 8px;
   display: flex;
-  gap: 12px;
-  font: 11px ui-monospace, Menlo, monospace;
-  color: var(--muted);
+  gap: 16px;
+  font: 12px var(--mono);
+  color: var(--mute);
   pointer-events: none;
+  text-shadow: 0 0 3px #000, 0 0 6px #000;
 }
 
 .hud b {
-  font-weight: normal;
+  font-weight: 400;
+  color: var(--fg);
 }
+
+/* ------------------------------------------------------------------- panel */
 
 .panel {
   width: 300px;
   flex-shrink: 0;
   overflow-y: auto;
-  background: var(--panel);
   border-left: 1px solid var(--line);
-  padding: 16px;
+  padding: 20px 0 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+}
+
+.panel > section,
+.panel > details {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
 }
 
 h2 {
-  margin: 0 0 6px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-section {
-  display: flex;
-  flex-direction: column;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 p {
-  margin: 8px 0 0;
-  color: var(--muted);
-  line-height: 1.45;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--mute);
 }
 
+p:empty {
+  display: none;
+}
+
+/* Every button is text: grey, white on hover, underlined when chosen. */
 button {
-  font: inherit;
-  color: var(--text);
-  background: #222;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  padding: 5px 8px;
+  font: 12px var(--mono);
+  color: var(--dim);
+  background: none;
+  border: 0;
+  padding: 0;
   cursor: pointer;
+  text-align: left;
+  transition: color 0.2s;
 }
 
 button:hover {
-  background: #2a2a2a;
+  color: var(--fg);
 }
 
 button.active {
-  background: var(--text);
-  border-color: var(--text);
-  color: #111;
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.scenes,
-.actions {
+.scenes {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
+  gap: 6px 14px;
 }
 
 .scenes button {
-  text-align: left;
+  font: 14px var(--sans);
 }
 
 .blurb {
@@ -135,16 +236,30 @@ button.active {
 }
 
 .segmented {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.actions {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.actions button {
+  color: var(--fg);
+}
+
+.actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .slider {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   margin-bottom: 10px;
 }
 
@@ -154,35 +269,74 @@ button.active {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  color: var(--dim);
 }
 
 .row {
-  margin-bottom: 8px;
+  min-height: 28px;
+  margin-bottom: 4px;
 }
 
 output {
-  color: var(--muted);
-  font: 11px ui-monospace, Menlo, monospace;
+  font: 12px var(--mono);
+  color: var(--fg);
 }
 
 input[type='range'] {
+  appearance: none;
   width: 100%;
+  height: 18px;
   margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--track);
+}
+
+input[type='range']::-moz-range-track {
+  height: 1px;
+  background: var(--track);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--fg);
+  margin-top: -5px;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
 }
 
 .about {
-  color: var(--muted);
-  line-height: 1.45;
+  color: var(--mute);
 }
 
 .about summary {
   cursor: pointer;
-  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--fg);
+}
+
+.about summary::marker {
+  color: var(--faint);
 }
 
 .about b,
 .about em {
-  color: var(--text);
+  color: var(--fg);
+  font-weight: 400;
   font-style: normal;
 }
 
@@ -190,14 +344,14 @@ input[type='range'] {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  color: var(--muted);
-  font-size: 12px;
+  gap: 4px 16px;
+  font: 12px/1.5 var(--mono);
+  color: var(--mute);
 }
 
 kbd {
-  font: 11px ui-monospace, Menlo, monospace;
-  color: var(--text);
+  font: 12px var(--mono);
+  color: var(--fg);
   margin-right: 2px;
 }
 
@@ -208,29 +362,56 @@ kbd {
   place-items: center;
   background: var(--bg);
   text-align: center;
-  padding: 20px;
+  padding: 24px;
 }
 
 .unsupported[hidden] {
   display: none;
 }
 
+.unsupported h2 {
+  font-size: 20px;
+}
+
 .unsupported p {
-  max-width: 420px;
+  max-width: 48ch;
 }
 
 @media (max-width: 820px) {
+  body {
+    height: auto;
+    padding: 0 16px;
+  }
+
+  .masthead {
+    padding-top: 24px;
+  }
+
+  .brand .meta {
+    display: none;
+  }
+
   .app {
     flex-direction: column;
-    height: auto;
   }
+
   .stage {
-    padding: 12px;
     flex: none;
+    padding: 16px 0;
   }
+
   .panel {
     width: auto;
     border-left: none;
     border-top: 1px solid var(--line);
+    padding: 20px 0 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }
