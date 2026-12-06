@@ -12,10 +12,10 @@ const DRAG_TO_MOMENTUM = 0.025;
 async function init() {
   if (!navigator.gpu) return fail();
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) return fail('No suitable GPU adapter was found.');
+  if (!adapter) return fail('no suitable GPU adapter was found.');
   const device = await adapter.requestDevice();
   device.lost.then((info) => {
-    if (info.reason !== 'destroyed') fail(`The GPU device was lost: ${info.message}`);
+    if (info.reason !== 'destroyed') fail(`the GPU device was lost: ${info.message}`);
   });
 
   const params = new URLSearchParams(location.search);
@@ -159,9 +159,9 @@ class App {
       b.classList.toggle('active', b.dataset.tool === tool);
     }
     $('tool-hint').textContent = {
-      fire: 'Drag to aim and set speed, click for a particle at rest. Shift adds to the current wave.',
-      wall: 'Paint walls. Right-drag erases.',
-      erase: 'Drag to erase walls and barriers.',
+      fire: 'drag to aim and set speed, click for a particle at rest. shift adds to the current wave.',
+      wall: 'paint walls. right-drag erases.',
+      erase: 'drag to erase walls and barriers.',
     }[tool];
   }
 

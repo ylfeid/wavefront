@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wavefront</title>
+    <title>wavefront</title>
     <meta name="description" content="Real-time 2D Schrödinger equation simulation in WebGPU." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="theme-color" content="#000000" />
@@ -14,7 +14,7 @@
       <div class="brand">
         <a class="home" href="https://ylfeid.xyz/">ylfeid</a>
         <span class="slash">/</span>
-        <h1>Wavefront</h1>
+        <h1>wavefront</h1>
         <span class="meta">quantum · 2025</span>
       </div>
       <a class="source" href="https://github.com/ylfeid/wavefront">source ↗</a>
@@ -35,76 +35,76 @@
 
       <aside class="panel">
         <section>
-          <h2>Scene</h2>
+          <h2>scene</h2>
           <div class="scenes" id="scenes"></div>
           <p class="blurb" id="blurb"></p>
         </section>
 
         <section>
-          <h2>Tool</h2>
+          <h2>tool</h2>
           <div class="segmented" id="tools">
-            <button data-tool="fire" title="Drag to fire a particle (1)">fire</button>
-            <button data-tool="wall" title="Paint walls (2)">wall</button>
-            <button data-tool="erase" title="Erase walls (3)">erase</button>
+            <button data-tool="fire" title="drag to fire a particle (1)">fire</button>
+            <button data-tool="wall" title="paint walls (2)">wall</button>
+            <button data-tool="erase" title="erase walls (3)">erase</button>
           </div>
           <p class="hint" id="tool-hint"></p>
         </section>
 
         <section class="actions">
-          <button id="btn-play" title="Space">pause</button>
+          <button id="btn-play" title="space">pause</button>
           <button id="btn-reset" title="R">reset</button>
           <button id="btn-measure" title="M">measure</button>
           <button id="btn-clear" title="C">clear walls</button>
         </section>
 
         <section>
-          <h2>Settings</h2>
+          <h2>settings</h2>
           <label class="slider">
-            <span>Speed <output id="out-speed"></output></span>
+            <span>speed <output id="out-speed"></output></span>
             <input id="in-speed" type="range" min="1" max="16" step="1" value="6" />
           </label>
           <label class="slider">
-            <span>Brightness <output id="out-exposure"></output></span>
+            <span>brightness <output id="out-exposure"></output></span>
             <input id="in-exposure" type="range" min="-2" max="3" step="0.05" value="0" />
           </label>
           <label class="slider">
-            <span>Particle size <output id="out-sigma"></output></span>
+            <span>particle size <output id="out-sigma"></output></span>
             <input id="in-sigma" type="range" min="6" max="40" step="1" value="14" />
           </label>
           <label class="slider">
-            <span>Brush size <output id="out-brush"></output></span>
+            <span>brush size <output id="out-brush"></output></span>
             <input id="in-brush" type="range" min="2" max="30" step="1" value="6" />
           </label>
           <div class="row">
-            <span>Color</span>
+            <span>color</span>
             <div class="segmented small" id="color-mode">
-              <button data-mode="phase" title="Hue shows the phase of ψ (P)">phase</button>
-              <button data-mode="probability" title="Heat map of |ψ|² (P)">probability</button>
+              <button data-mode="phase" title="hue shows the phase of ψ (P)">phase</button>
+              <button data-mode="probability" title="heat map of |ψ|² (P)">probability</button>
             </div>
           </div>
           <label class="row toggle">
-            <span>Absorbing edges</span>
+            <span>absorbing edges</span>
             <input id="in-absorb" type="checkbox" />
           </label>
         </section>
 
         <details class="about">
-          <summary>How it works</summary>
+          <summary>how it works</summary>
           <p>
-            The wavefunction ψ lives on a 512 × 512 grid on the GPU. Every step applies the
+            the wavefunction ψ lives on a 512 × 512 grid on the GPU. every step applies the
             <em>split-step Fourier method</em>: rotate the phase by the potential, FFT into momentum space,
             rotate the phase by the kinetic energy, FFT back, and rotate by the potential again.
-            Each piece is an exact phase rotation, so probability is conserved and the method never blows up.
+            each piece is an exact phase rotation, so probability is conserved and the method never blows up.
           </p>
           <p>
-            Brightness is the probability density |ψ|². In <b>Phase</b> mode the hue shows the complex phase
+            brightness is the probability density |ψ|². in <b>phase</b> mode the hue shows the complex phase
             of ψ, which is where the wave crests and interference fringes come from.
-            <b>Measure</b> samples a position from |ψ|² and collapses the wavefunction there.
+            <b>measure</b> samples a position from |ψ|² and collapses the wavefunction there.
           </p>
         </details>
 
         <footer class="keys">
-          <span><kbd>Space</kbd> pause</span>
+          <span><kbd>space</kbd> pause</span>
           <span><kbd>R</kbd> reset</span>
           <span><kbd>M</kbd> measure</span>
           <span><kbd>C</kbd> clear</span>
@@ -119,7 +119,7 @@
     <div class="unsupported" id="unsupported" hidden>
       <div>
         <h2>WebGPU isn't available</h2>
-        <p id="unsupported-reason">Wavefront needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
+        <p id="unsupported-reason">wavefront needs a browser with WebGPU: a recent Chrome or Edge, Safari 26+, or a recent Firefox.</p>
       </div>
     </div>
 

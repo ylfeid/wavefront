@@ -24,9 +24,9 @@ function slitWall(v: Float32Array, n: number, wall: number, x0: number, thicknes
 export const scenes: Scene[] = [
   {
     id: 'double-slit',
-    name: 'Double slit',
+    name: 'double slit',
     blurb:
-      'A single particle passes through both slits at once and interferes with itself. Press M to measure where it lands.',
+      'a single particle passes through both slits at once and interferes with itself. press M to measure where it lands.',
     potential(v, n, wall) {
       const s = n / 512;
       slitWall(v, n, wall, n * 0.4, 4 * s, [n / 2 - 20 * s, n / 2 + 20 * s], 12 * s);
@@ -35,8 +35,8 @@ export const scenes: Scene[] = [
   },
   {
     id: 'single-slit',
-    name: 'Single slit',
-    blurb: 'Squeeze the wave through a narrow gap and it fans out. The narrower the slit, the wider the spread.',
+    name: 'single slit',
+    blurb: 'squeeze the wave through a narrow gap and it fans out. the narrower the slit, the wider the spread.',
     potential(v, n, wall) {
       const s = n / 512;
       slitWall(v, n, wall, n * 0.4, 4 * s, [n / 2], 18 * s);
@@ -45,9 +45,9 @@ export const scenes: Scene[] = [
   },
   {
     id: 'tunneling',
-    name: 'Tunneling',
+    name: 'tunneling',
     blurb:
-      'The barrier is taller than the particle has energy to climb, yet part of the wave leaks through to the other side.',
+      'the barrier is taller than the particle has energy to climb, yet part of the wave leaks through to the other side.',
     potential(v, n) {
       const s = n / 512;
       fill(v, n, (x) => (Math.abs(x - n * 0.5) < 1.5 * s ? 0.6 : 0));
@@ -56,9 +56,9 @@ export const scenes: Scene[] = [
   },
   {
     id: 'harmonic',
-    name: 'Harmonic trap',
+    name: 'harmonic trap',
     blurb:
-      'A coherent state in a parabolic well orbits like a classical ball on a spring, without spreading out.',
+      'a coherent state in a parabolic well orbits like a classical ball on a spring, without spreading out.',
     closed: true,
     potential(v, n) {
       const w = harmonicOmega(n);
@@ -78,9 +78,9 @@ export const scenes: Scene[] = [
   },
   {
     id: 'stadium',
-    name: 'Stadium billiard',
+    name: 'stadium billiard',
     blurb:
-      'A packet bouncing inside a stadium, a shape whose classical paths are chaotic. The wave soon fills it with a speckled pattern.',
+      'a packet bouncing inside a stadium, a shape whose classical paths are chaotic. the wave soon fills it with a speckled pattern.',
     closed: true,
     potential(v, n, wall) {
       const a = n * 0.17; // half-length of the straight section
@@ -95,8 +95,8 @@ export const scenes: Scene[] = [
   },
   {
     id: 'scatter',
-    name: 'Scattering',
-    blurb: 'A wave hits a round obstacle and bends around it, filling in the shadow behind with interference.',
+    name: 'scattering',
+    blurb: 'a wave hits a round obstacle and bends around it, filling in the shadow behind with interference.',
     potential(v, n, wall) {
       const r = n * 0.055;
       fill(v, n, (x, y) => ((x - n / 2) ** 2 + (y - n / 2) ** 2 < r * r ? wall : 0));
@@ -105,9 +105,9 @@ export const scenes: Scene[] = [
   },
   {
     id: 'crystal',
-    name: 'Crystal lattice',
+    name: 'crystal lattice',
     blurb:
-      'A grid of atoms acts as a diffraction grating, splitting the wave into beams at sharp angles (Bragg diffraction).',
+      'a grid of atoms acts as a diffraction grating, splitting the wave into beams at sharp angles (Bragg diffraction).',
     potential(v, n, wall) {
       const s = n / 512;
       const spacing = 22 * s;
@@ -126,8 +126,8 @@ export const scenes: Scene[] = [
   },
   {
     id: 'sandbox',
-    name: 'Empty sandbox',
-    blurb: 'Nothing but free space. Draw walls, then drag to fire particles at them. Hold Shift to add a second one.',
+    name: 'empty sandbox',
+    blurb: 'nothing but free space. draw walls, then drag to fire particles at them. hold Shift to add a second one.',
     potential(v) {
       v.fill(0);
     },
