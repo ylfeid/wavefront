@@ -1,7 +1,3 @@
-/* Wavefront in the ylfeid.xyz design language: black, system type, mono for
-   numbers and metadata, 1px rules, text controls that light up on hover.
-   The simulation fills the page; the controls sit in a column on the right. */
-
 :root {
   --bg: #000;
   --fg: #f2f2f2;
@@ -52,8 +48,6 @@ input:focus-visible {
   outline-offset: 4px;
   border-radius: 2px;
 }
-
-/* ---------------------------------------------------------------- masthead */
 
 .masthead {
   flex: none;
@@ -111,8 +105,6 @@ input:focus-visible {
   text-underline-offset: 3px;
 }
 
-/* ------------------------------------------------------------------- stage */
-
 .app {
   flex: 1;
   min-height: 0;
@@ -161,8 +153,6 @@ input:focus-visible {
   color: var(--fg);
 }
 
-/* ------------------------------------------------------------------- panel */
-
 .panel {
   width: 300px;
   flex-shrink: 0;
@@ -199,7 +189,6 @@ p:empty {
   display: none;
 }
 
-/* Every button is text: grey, white on hover, underlined when chosen. */
 button {
   font: 12px var(--mono);
   color: var(--dim);
